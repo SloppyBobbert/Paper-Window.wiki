@@ -17,14 +17,14 @@ Because this build is not signed through Mozilla Add-ons (AMO), standard Firefox
 1. Download `paper-window-0.1.0.xpi` or `paper-window-0.1.0.zip`.
 2. Open `about:debugging#/runtime/this-firefox` in Firefox.
 3. Click **Load Temporary Add-on…** and select the downloaded file.
-4. Pin **Paper Window** in your toolbar extensions menu and click it on an interrupted public page.
+4. Click the **Paper Window** icon in the toolbar on an interrupted public page.
 
 ### Firefox Developer Edition or Nightly (persistent unsigned install)
 
 Developer Edition and Nightly allow installing unsigned `.xpi` builds across restarts when signature enforcement is turned off:
 
 1. Open `about:config` and set `xpinstall.signatures.required` to `false`.
-2. Open `about:addons` → gear icon → **Install Add-on From File…**.
+2. Open `about:addons` → gear icon → **Install Add-on From File…**
 3. Select `paper-window-0.1.0.xpi`.
 
 ## Verify checksums
