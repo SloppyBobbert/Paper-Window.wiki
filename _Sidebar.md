@@ -2,10 +2,11 @@
 
 - [Home](Home)
 - [Installation](Installation)
-- [Supported Sites](Supported-Sites)
 - [How It Works](How-It-Works)
+- [Supported Sites](Supported-Sites)
 - [Privacy and Security](Privacy-and-Security)
 - [Development and Testing](Development-and-Testing)
+- [Troubleshooting and FAQ](Troubleshooting-and-FAQ)
 
 **Links**
 
