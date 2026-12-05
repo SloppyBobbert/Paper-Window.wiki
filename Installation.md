@@ -2,7 +2,7 @@
 
 Requires desktop Firefox 142 or newer (`strict_min_version: "142.0"` in `public/manifest.json`). Paper Window has no Chrome/Chromium port because it relies on Firefox WebExtension APIs and MV3 `browser.scripting` behavior tested directly against desktop Firefox.
 
-https://github.com/user-attachments/assets/acbecf51-c551-4045-9d65-6e55223f0543
+https://github.com/user-attachments/assets/733b473f-3fcb-4d2a-ac67-9cca8e915121
 
 ## Download a prebuilt release
 
