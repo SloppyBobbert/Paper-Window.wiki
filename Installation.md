@@ -4,7 +4,7 @@ Requires desktop **Firefox 142+** (`strict_min_version: "142.0"` in `public/mani
 
 ## Download prebuilt release
 
-Grab either archive from **[Releases (`v0.1.0`)](https://github.com/SloppyBobbert/Paper-Window/releases/latest)**:
+Grab either archive from **[Releases (`v0.1.0`)](https://github.com/SloppyBobbert/Paper-Window/releases/latest)** (the repository's `release/` directory also mirrors identical builds using the unversioned filenames `paper-window.xpi`, `paper-window.zip`, and `SHA256SUMS`):
 
 - `paper-window-0.1.0.xpi` — packaged extension archive for Firefox
 - `paper-window-0.1.0.zip` — identical archive for temporary add-on loading
