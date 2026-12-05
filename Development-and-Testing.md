@@ -29,6 +29,6 @@ Runs against local HTML/SVG fixtures in `tests/fixtures/` inside real Firefox:
 3. Public article fallback, one-use session expiry on reload, and untouched source DOM.
 4. Positive/negative signup regressions, subscribe refusals, and sensitive query-param stripping (`token`, `password`, `email`, `redirect`).
 5. Reddit `<shreddit-post>` clipped vs expanded flow, TikTok profile + Instagram SVG-close dismissal, and NYT `#gateway-content` paywall handling.
-6. Mobile `390×740` viewport width check, light/dark theme contrast, and `>= 44px` action targets.
+6. Mobile `390×740` viewport width check, light/dark theme switching, and `>= 44px` action targets.
 
 Run `npx web-ext run --source-dir dist --firefox /Applications/Firefox.app/Contents/MacOS/firefox` for manual testing with auto-reload.
