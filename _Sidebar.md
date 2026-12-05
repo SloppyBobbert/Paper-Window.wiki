@@ -1,4 +1,4 @@
-**Paper Window Wiki**
+**Paper Window**
 
 - [Home](Home)
 - [Installation](Installation)
@@ -7,7 +7,7 @@
 - [Privacy and Security](Privacy-and-Security)
 - [Development and Testing](Development-and-Testing)
 
-**Downloads**
+**Links**
 
-- [Release v0.1.0](https://github.com/SloppyBobbert/Paper-Window/releases/tag/v0.1.0)
+- [Release v0.1.1](https://github.com/SloppyBobbert/Paper-Window/releases/tag/v0.1.1)
 - [Repository](https://github.com/SloppyBobbert/Paper-Window)

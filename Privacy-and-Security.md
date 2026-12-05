@@ -1,30 +1,22 @@
 # Privacy and Security
 
-Paper Window is designed to read only what is already on your screen and leak nothing back out.
+Paper Window reads only the DOM already rendered on screen when you click the toolbar button.
 
 ## Permissions (`public/manifest.json`)
 
-Only three permissions are requested:
+The extension requests `activeTab`, `scripting`, and `storage`, and declares `data_collection_permissions.required: ["none"]`. It has no host permissions, no persistent content scripts, no remote backend, and no telemetry.
 
-- `activeTab` — temporary access to the active tab strictly when you click the toolbar button.
-- `scripting` — injects `extract()` on click (zero persistent content scripts).
-- `storage` — temporary `browser.storage.session` handoff to `viewer.html`.
-
-`browser_specific_settings.gecko.data_collection_permissions.required` is declared as `["none"]`. There are no `<all_urls>` host permissions, no remote servers, and no analytics.
-
-## Extension Content Security Policy
+## Extension CSP
 
 ```text
 default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'
 ```
 
-- Guest View never loads external scripts, stylesheets, or live remote images (`img-src data:` only).
-- `src/viewer.ts` creates DOM nodes with `.textContent`, restricts outbound links to `http:` / `https:` with no embedded username/password, opens them with `rel="noopener noreferrer"`, and accepts only `data:image/(webp|png);base64,` payloads.
+`viewer.html` cannot load remote scripts, styles, or images. `src/viewer.ts` writes strings through `.textContent`, allows only `http:` / `https:` links without embedded credentials (`rel="noopener noreferrer"`), and accepts only `data:image/(webp|png);base64,` images.
 
-## URL and Image Hygiene
+## Data handling
 
-- **Source URL stripping**: Query parameters on the page URL are dropped except safe numeric pagination (`id`, `page`, `p`) and locale tags (`lang`, `locale`), stripping tokens, emails, passwords, redirects, and tracking parameters.
-- **Outbound link cleaning**: `cleanOutboundUrl()` strips common tracking parameters (`utm_*`, `fbclid`, `gclid`, `epik`, `mc_*`, `ref_src`, `source`, `igshid`).
-- **Anonymous CORS image fetch**: Cross-origin images that taint canvas readback are fetched strictly with `credentials: "omit"` (`mode: "cors"`), never sending cookies or auth headers.
-- **One-use session storage**: `viewer.ts` deletes the UUID key from `browser.storage.session` on initial load; reloading an old Guest View tab expires cleanly instead of caching page data on disk.
-- **No crash leak**: If extraction throws in `background.ts`, the fallback error view never falls back to raw `tab.url`.
+- Source query parameters are stripped except numeric pagination (`id`, `page`, `p`) and locale codes (`lang`, `locale`), dropping session tokens, emails, passwords, and redirect parameters.
+- `cleanOutboundUrl()` strips common tracking parameters (`utm_*`, `fbclid`, `gclid`, `epik`, `mc_*`, `ref_src`, `source`, `igshid`) from outbound source links.
+- Cross-origin image fetches use `credentials: "omit"` (`mode: "cors"`), never sending site cookies.
+- Session handoff keys are deleted from `browser.storage.session` as soon as `viewer.ts` reads them. If extraction throws in `src/background.ts`, the error state never exposes `tab.url`.
