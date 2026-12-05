@@ -10,4 +10,4 @@
 **Downloads**
 
 - [Release v0.1.0](https://github.com/SloppyBobbert/Paper-Window/releases/tag/v0.1.0)
-- [Repository (`guest-view`)](https://github.com/SloppyBobbert/Paper-Window/tree/guest-view)
+- [Repository](https://github.com/SloppyBobbert/Paper-Window)

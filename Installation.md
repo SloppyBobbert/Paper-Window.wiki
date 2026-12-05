@@ -38,13 +38,13 @@ shasum -a 256 -c SHA256SUMS
 Expected digest for `v0.1.0`:
 
 ```text
-31cc70a623b75fd9dd501c28e14c8da8ec6e5a093342901c3f9a7e357aa15828
+61c860767795ea8304899b3aa8eab782d97c3efe6eaed042cdc75e024b5bc9e6
 ```
 
 ## Build from source
 
 ```bash
-git clone -b guest-view https://github.com/SloppyBobbert/Paper-Window.git
+git clone https://github.com/SloppyBobbert/Paper-Window.git
 cd Paper-Window
 npm ci
 npm run release
