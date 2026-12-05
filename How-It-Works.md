@@ -13,9 +13,9 @@ Clicking the toolbar icon runs `extract()` inside the active tab with `browser.s
 
 Because Firefox serializes `extract()` standalone into the active tab, all helper functions live inside `extract()`:
 
-1. `dialogSelector` scans `dialog[open]`, `[role="dialog"]`, `[aria-modal="true"]`, and `#gateway-content`. Hard paywalls and login gates return `reason: "signin"`, while promotional modals with an explicit close/skip/guest button are clicked (`{ kind: "continued" }`). Content extraction ignores dialog ancestors (`dialog`, `[role="dialog"]`, `[aria-modal="true"]`, `[data-test-id="fullPageSignupModal"]`, `[data-test-id="giftWrap"]`) via `outsideDialog()`.
+1. `dialogSelector` scans `dialog[open]`, `[role="dialog"]`, `[aria-modal="true"]`, `#gateway-content`, `auth-flow-modal`, and `#login-modal` (ignoring tiny non-modal tooltips such as TikTok's mute/unmute badge). Hard paywalls and age/login gates return `reason: "signin"`, while promotional modals with an explicit close/skip/guest button (including open shadow DOM controls) are clicked (`{ kind: "continued" }`). Content extraction ignores dialog ancestors via `outsideDialog()`.
 2. `visible()`, `collectText()`, and `renderedBlock()` filter out `[hidden]`, `[aria-hidden="true"]`, `[inert]`, `clip` / `clip-path`, `mask-image`, `filter: blur(...)`, offscreen boxes, overflow-clipped text ranges, and occluded regions behind active prompts, while keeping `<br>`, block transitions, child `<p>` breaks, and `<pre>` newlines.
-3. Site adapters handle Pinterest pins/boards, Instagram posts/profiles (`cleanInstagramAlt()`), Reddit `<shreddit-post>`, TikTok profiles/captions, test fixtures, and generic `<article>` / `<main>` pages.
+3. Site adapters handle Pinterest pins/boards, Instagram posts/profiles (`cleanInstagramAlt()`), Reddit `<shreddit-post>`, TikTok profiles/video captions, X posts/profiles, test fixtures, and generic `<article>` / `<main>` pages.
 4. `copyImage()` draws rendered images to canvas as WebP (`0.9` quality, max `1200px`), retrying cross-origin images via `fetch(..., { mode: "cors", credentials: "omit", cache: "reload" })` when canvas readback is tainted.
 
 ## 3. Extension viewer (`viewer.html`, `src/viewer.ts`, `src/viewer.css`)

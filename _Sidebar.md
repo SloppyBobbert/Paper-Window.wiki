@@ -9,5 +9,5 @@
 
 **Links**
 
-- [Release v0.1.1](https://github.com/SloppyBobbert/Paper-Window/releases/tag/v0.1.1)
+- [Release v0.1.2](https://github.com/SloppyBobbert/Paper-Window/releases/tag/v0.1.2)
 - [Repository](https://github.com/SloppyBobbert/Paper-Window)
